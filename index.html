@@ -4,12 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Treeblee</title>
+<title>Invitation Treeblee</title>
 <style>
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  p { color:#F5007F; font-weight:700; font-size:28px; letter-spacing:-0.5px; }
+  :root { --ink:#1D1D1F; --gray:#6E6E73; --pink:#F5007F; --cream:#F5F5F7; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#fff; color:var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Poppins", "Segoe UI", Roboto, sans-serif; padding:24px; }
+  main { width:100%; max-width:380px; text-align:center; }
+  .brand { color:var(--pink); font-weight:700; font-size:28px; letter-spacing:-0.5px; margin:0 0 28px; }
+  h1 { font-size:22px; margin:0 0 8px; }
+  p { color:var(--gray); font-size:15px; line-height:1.45; margin:0 0 20px; }
+  .code { background:var(--cream); border-radius:12px; padding:10px; font-size:18px; font-weight:700; letter-spacing:3px; margin:8px 0 0; }
+  a.btn, button.btn { display:block; width:100%; border:0; border-radius:14px; padding:16px; font-size:16px; font-weight:600; text-decoration:none;
+    background:#111; color:#fff; cursor:pointer; font-family:inherit; margin:0 0 12px; }
+  a.btn.secondary { background:var(--cream); color:var(--ink); }
+  small { display:block; color:var(--gray); font-size:13px; margin-top:16px; }
 </style>
 </head>
-<body><p>Treeblee.</p></body>
+<body>
+<main>
+  <div class="brand" aria-label="Treeblee">Treeblee.</div>
+  <h1>Vous avez reçu une invitation</h1>
+  <p>Installez Treeblee, puis <strong>touchez de nouveau le lien</strong> reçu dans votre message : vous entrerez directement dans l'espace.</p>
+  <button class="btn" id="go" type="button">Installer Treeblee</button>
+  <a class="btn secondary" id="open" href="treeblee://invitation">J'ai déjà l'app : l'ouvrir</a>
+  <small>Si le lien ne s'ouvre pas, choisissez « J'ai un code d'invitation » dans l'app et saisissez ce code :</small>
+  <div class="code" id="code" aria-label="Code d'invitation">—</div>
+  <small>Une invitation est personnelle, valable 48 heures et utilisable une seule fois.</small>
+</main>
+<script>
+  var APP_STORE = 'https://apps.apple.com/fr/app/treeblee/id6835873662';
+  var PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.treeblee.app';
+  var raw = (location.pathname.split('/').filter(Boolean)[0] || new URLSearchParams(location.search).get('c') || '');
+  var code = decodeURIComponent(raw).toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+  document.getElementById('code').textContent = code || '—';
+  document.getElementById('open').href = 'treeblee://invitation/' + encodeURIComponent(code);
+  var android = /android/i.test(navigator.userAgent);
+  var store = android ? PLAY_STORE + '&referrer=' + encodeURIComponent('invite=' + code) : APP_STORE;
+  document.getElementById('go').addEventListener('click', function () {
+    var done = function () { location.href = store; };
+    try { navigator.clipboard.writeText(code).then(done, done); } catch (e) { done(); }
+  });
+</script>
+</body>
 </html>

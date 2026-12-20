@@ -1,6 +1,6 @@
 [
   {
     "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": { "namespace": "android_app", "package_name": "com.treeblee.app", "sha256_cert_fingerprints": ["EMPREINTE_SHA256_DU_CERTIFICAT_ANDROID"] }
+    "target": { "namespace": "android_app", "package_name": "com.treeblee.app", "sha256_cert_fingerprints": ["19:25:70:7A:1F:6C:8C:2A:59:52:A5:03:B8:A8:18:D2:2D:C7:EE:7C:D8:C3:E0:16:CC:05:4D:90:BC:54:D6:10"] }
   }
 ]
